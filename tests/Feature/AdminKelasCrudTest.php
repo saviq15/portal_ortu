@@ -5,12 +5,38 @@ namespace Tests\Feature;
 use App\Models\Kelas;
 use App\Models\TahunAjaran;
 use App\Models\User;
+use Database\Seeders\UnitSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class AdminKelasCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_class_page_lists_the_mi_and_smk_school_units(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Test',
+            'username' => 'admin-test',
+            'email' => 'admin-test@example.com',
+            'password' => 'password',
+            'role' => 'admin',
+        ]);
+        $this->seed(UnitSeeder::class);
+
+        $this->actingAs($admin)
+            ->get(route('admin.kelas.view'))
+            ->assertOk()
+            ->assertSee('<option value="mi">MI INTERNASIONAL</option>', false)
+            ->assertSee('<option value="smk">SMK NUSANTARA</option>', false)
+            ->assertDontSee('Madrasah Ibtidaiyah')
+            ->assertDontSee('SMK Yayasan');
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertViewHas('totalUnit', 2);
+    }
 
     public function test_admin_can_create_update_and_delete_a_class(): void
     {

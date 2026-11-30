@@ -27,10 +27,17 @@ class KelasController extends Controller
         $tahunAjaran = $activeYear
             ? "{$activeYear->year} {$activeYear->semester}"
             : '-';
+        $unitFormCodes = [
+            'MI_INTERNASIONAL' => 'mi',
+            'SMK_NUSANTARA' => 'smk',
+        ];
         $units = Unit::query()
-            ->whereIn('kode_unit', ['MI', 'SMK'])
+            ->whereIn('kode_unit', array_keys($unitFormCodes))
             ->orderBy('nama_unit')
             ->get();
+        foreach ($units as $unit) {
+            $unit->setAttribute('form_code', $unitFormCodes[$unit->kode_unit]);
+        }
         $waliKelas = User::query()
             ->where('role', 'wali_kelas')
             ->orderBy('name')
@@ -60,9 +67,10 @@ class KelasController extends Controller
             $unitCode = in_array($tingkat, ['X', 'XI', 'XII'], true)
                 ? 'SMK'
                 : (preg_match('/^[1-6]$/', $tingkat) ? 'MI' : null);
-            $unit = $units->firstWhere('kode_unit', $unitCode);
+            $unitFormCode = $unitCode === null ? null : strtolower($unitCode);
+            $unit = $units->firstWhere('form_code', $unitFormCode);
 
-            $item->setAttribute('unit_code', $unit?->kode_unit);
+            $item->setAttribute('unit_code', $unitCode);
             $item->setAttribute('unit_pendidikan', $unit?->nama_unit ?? '-');
             $item->setAttribute('wali_kelas_nama', $item->waliKelas->first()?->name ?? '-');
             $item->setAttribute('wali_kelas_id', $item->waliKelas->first()?->id);

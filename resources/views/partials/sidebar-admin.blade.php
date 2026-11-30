@@ -1,7 +1,7 @@
 <aside class="admin-sidebar" :class="{ 'is-open': sidebar }">
     <div class="admin-sidebar-brand">
-        @if (is_file(public_path('images/logo.png')) && filesize(public_path('images/logo.png')) > 0)
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="admin-sidebar-logo">
+        @if (is_file(public_path('profile.jpeg')) && filesize(public_path('profile.jpeg')) > 0)
+            <img src="{{ asset('profile.jpeg') }}" alt="Logo SIAKAD" class="admin-sidebar-logo">
         @else
             <span class="admin-sidebar-logo admin-sidebar-logo-fallback" aria-label="Logo SIAKAD">
                 <svg class="h-8 w-8 text-sidebar" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -36,6 +36,11 @@
                        class="admin-menu-item {{ request()->routeIs('admin.kelas.*') ? 'is-active' : '' }}">
                         <svg class="admin-menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
                         Data Kelas
+                    </a>
+                    <a href="{{ route('admin.siswa.view') }}"
+                       class="admin-menu-item {{ request()->routeIs('admin.siswa.*') ? 'is-active' : '' }}">
+                        <svg class="admin-menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.75-.732 3.75 3.75 0 00-4.457-5.931M18 18.72v-.003c0-1.114-.285-2.161-.786-3.071M18 18.72v.107A12.318 12.318 0 0111.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>
+                        Data Siswa
                     </a>
                     <a href="{{ route('admin.pengguna.view') }}"
                        class="admin-menu-item {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">

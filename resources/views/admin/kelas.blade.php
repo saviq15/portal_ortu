@@ -42,7 +42,7 @@ Tahun Ajaran {{ $tahunAjaran ?? '-' }}
                     <select class="block w-full appearance-none rounded-lg border border-slate-200 bg-slate-50/50 py-2.5 pl-3 pr-9 text-sm text-slate-700 transition focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20">
                         <option value="">-- Semua Unit --</option>
                         @foreach(($units ?? []) as $unit)
-                            <option value="{{ strtolower($unit->kode_unit ?? '') }}">{{ $unit->nama_unit ?? '-' }}</option>
+                            <option value="{{ $unit->form_code }}">{{ $unit->nama_unit ?? '-' }}</option>
                         @endforeach
                     </select>
                     <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
@@ -185,7 +185,7 @@ Tahun Ajaran {{ $tahunAjaran ?? '-' }}
                                 class="block w-full appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3.5 pr-10 text-sm text-slate-800 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
                             <option value="">Pilih Unit Pendidikan...</option>
                             @foreach(($units ?? []) as $unit)
-                                <option value="{{ strtolower($unit->kode_unit ?? '') }}">{{ $unit->nama_unit ?? '-' }}</option>
+                                <option value="{{ $unit->form_code }}">{{ $unit->nama_unit ?? '-' }}</option>
                             @endforeach
                         </select>
                         <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">

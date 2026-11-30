@@ -1,7 +1,7 @@
 <aside class="guru-sidebar" :class="{ 'is-open': sidebar }">
     <div class="guru-sidebar-brand">
-        @if (is_file(public_path('images/logo.png')) && filesize(public_path('images/logo.png')) > 0)
-            <img src="{{ asset('images/logo.png') }}" alt="Logo"
+        @if (is_file(public_path('profile.jpeg')) && filesize(public_path('profile.jpeg')) > 0)
+            <img src="{{ asset('profile.jpeg') }}" alt="Logo SIAKAD"
                  class="guru-sidebar-logo">
         @else
             <span class="guru-sidebar-logo guru-sidebar-logo-fallback" aria-label="Logo SIAKAD">

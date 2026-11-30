@@ -33,6 +33,7 @@ class UpdateSiswaRequest extends FormRequest
             'alamat' => ['nullable', 'string'],
             'nama_wali' => ['nullable', 'string', 'max:255'],
             'no_hp_wali' => ['nullable', 'string', 'max:15'],
+            'status_aktif' => ['required', 'in:aktif,nonaktif'],
         ];
     }
 }

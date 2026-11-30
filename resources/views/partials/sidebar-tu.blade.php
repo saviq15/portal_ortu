@@ -1,7 +1,7 @@
 <aside class="tu-sidebar" :class="{ 'is-open': sidebar }">
     <div class="tu-sidebar-brand">
-        @if (is_file(public_path('images/logo.png')) && filesize(public_path('images/logo.png')) > 0)
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="tu-sidebar-logo">
+        @if (is_file(public_path('profile.jpeg')) && filesize(public_path('profile.jpeg')) > 0)
+            <img src="{{ asset('profile.jpeg') }}" alt="Logo SIAKAD" class="tu-sidebar-logo">
         @else
             <span class="tu-sidebar-logo tu-sidebar-logo-fallback" aria-label="Logo SIAKAD">
                 <svg class="h-8 w-8 text-sidebar" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

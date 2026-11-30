@@ -32,6 +32,7 @@ class TuLayoutTest extends TestCase
                 ->assertSee('SIAKAD Panel')
                 ->assertSee('Nur Fina')
                 ->assertSee('NF')
+                ->assertSee('profile.jpeg')
                 ->assertSee('Staf TU')
                 ->assertSee('Logo SIAKAD')
                 ->assertSee('tu-menu-item is-active', false);

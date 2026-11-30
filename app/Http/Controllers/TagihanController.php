@@ -11,7 +11,7 @@ class TagihanController extends Controller
 {
     public function index()
     {
-        return TagihanResource::collection(Tagihan::with('siswa')->latest()->paginate(10));
+        return TagihanResource::collection(Tagihan::with('siswa', 'pembayarans')->latest()->paginate(10));
     }
 
     public function store(Request $request)

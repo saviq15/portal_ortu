@@ -7,6 +7,7 @@ use App\Http\Controllers\LaporanPerkembanganController;
 use App\Http\Controllers\LogAktivitasController;
 use App\Http\Controllers\PelanggaranController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PortalPageController;
 use App\Http\Controllers\PrestasiSiswaController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\SuratPanggilanController;
@@ -50,6 +51,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     
     //  SOLUSI: Gabungkan rute frontend dan backend ke Controller di sini
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/siswa', [SiswaController::class, 'page'])->name('siswa.view');
     
     // Jalur rute lainnya tetap biarkan seperti ini:
     Route::get('/kelas', [KelasController::class, 'page'])->name('kelas.view');
@@ -61,6 +63,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/data/kelas', [KelasController::class, 'store'])->name('kelas.store');
     Route::put('/data/kelas/{kela}', [KelasController::class, 'update'])->name('kelas.update');
     Route::delete('/data/kelas/{kela}', [KelasController::class, 'destroy'])->name('kelas.destroy');
+    Route::post('/data/siswa', [SiswaController::class, 'store'])->name('siswa.store');
+    Route::put('/data/siswa/{siswa}', [SiswaController::class, 'update'])->name('siswa.update');
+    Route::delete('/data/siswa/{siswa}', [SiswaController::class, 'destroy'])->name('siswa.destroy');
     Route::get('/data/pengguna', [UserController::class, 'index'])->name('pengguna.index');
     Route::get('/log-aktivitas', [LogAktivitasController::class, 'index'])->name('log-aktivitas');
 });
@@ -79,11 +84,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 */
 Route::middleware(['auth', 'role:guru,wali_kelas'])->prefix('guru')->name('guru.')->group(function () {
     // Route Frontend
-    Route::get('/dashboard', fn () => view('guru.dashboard'))->name('dashboard');
-    Route::get('/jadwal-mengajar', fn () => view('guru.jadwal-mengajar'))->name('jadwal-mengajar');
-    Route::get('/input-nilai', fn () => view('guru.input-nilai'))->name('input-nilai');
-    Route::get('/penilaian-sikap', fn () => view('guru.penilaian-sikap'))->name('penilaian-sikap');
-    Route::get('/riwayat-jurnal', fn () => view('guru.riwayat-jurnal'))->name('riwayat-jurnal');
+    Route::get('/dashboard', [PortalPageController::class, 'guruDashboard'])->name('dashboard');
+    Route::get('/jadwal-mengajar', [PortalPageController::class, 'guruJadwal'])->name('jadwal-mengajar');
+    Route::get('/input-nilai', [PortalPageController::class, 'guruInputNilai'])->name('input-nilai');
+    Route::get('/penilaian-sikap', [PortalPageController::class, 'guruPenilaianSikap'])->name('penilaian-sikap');
+    Route::get('/riwayat-jurnal', [PortalPageController::class, 'guruRiwayatJurnal'])->name('riwayat-jurnal');
     Route::get('/profil-pengguna', fn () => view('guru.profil-pengguna'))->name('profil-pengguna');
 
     // Route Backend Controller
@@ -108,9 +113,9 @@ Route::middleware(['auth', 'role:guru,wali_kelas'])->prefix('guru')->name('guru.
 */
 Route::middleware(['auth', 'role:pihak_yayasan'])->prefix('tu')->name('tu.')->group(function () {
     // Route Frontend
-    Route::get('/dashboard', fn () => view('tu.dashboard'))->name('dashboard');
-    Route::get('/transaksi-pembayaran', fn () => view('tu.transaksi-pembayaran'))->name('transaksi-pembayaran');
-    Route::get('/rekapitulasi-keuangan', fn () => view('tu.rekapitulasi-keuangan'))->name('rekapitulasi-keuangan');
+    Route::get('/dashboard', [PortalPageController::class, 'tuDashboard'])->name('dashboard');
+    Route::get('/transaksi-pembayaran', [PortalPageController::class, 'tuTransaksiPembayaran'])->name('transaksi-pembayaran');
+    Route::get('/rekapitulasi-keuangan', [PortalPageController::class, 'tuRekapitulasi'])->name('rekapitulasi-keuangan');
     Route::get('/profil-pengguna', fn () => view('tu.profil-pengguna'))->name('profil-pengguna');
 
     // Route Backend Controller
@@ -135,12 +140,12 @@ Route::middleware(['auth', 'role:pihak_yayasan'])->prefix('tu')->name('tu.')->gr
 */
 Route::middleware(['auth', 'role:orang_tua'])->prefix('wali')->name('wali.')->group(function () {
     // Route Frontend
-    Route::get('/dashboard', fn () => view('wali-murid.dashboard'))->name('dashboard');
-    Route::get('/rapor-akademik', fn () => view('wali-murid.rapor-akademik'))->name('rapor-akademik');
-    Route::get('/kbm-mingguan', fn () => view('wali-murid.kbm-mingguan'))->name('kbm-mingguan');
-    Route::get('/jurnal-sikap', fn () => view('wali-murid.jurnal-sikap'))->name('jurnal-sikap');
-    Route::get('/tagihan-pembayaran', fn () => view('wali-murid.tagihan-pembayaran'))->name('tagihan-pembayaran');
-    Route::get('/profil-pengguna', fn () => view('wali-murid.profil-pengguna'))->name('profil-pengguna');
+    Route::get('/dashboard', [PortalPageController::class, 'waliDashboard'])->name('dashboard');
+    Route::get('/rapor-akademik', [PortalPageController::class, 'waliRapor'])->name('rapor-akademik');
+    Route::get('/kbm-mingguan', [PortalPageController::class, 'waliKbm'])->name('kbm-mingguan');
+    Route::get('/jurnal-sikap', [PortalPageController::class, 'waliSikap'])->name('jurnal-sikap');
+    Route::get('/tagihan-pembayaran', [PortalPageController::class, 'waliTagihan'])->name('tagihan-pembayaran');
+    Route::get('/profil-pengguna', [PortalPageController::class, 'waliProfil'])->name('profil-pengguna');
 
     // Route Backend Controller
     Route::get('/data/tagihan', [TagihanController::class, 'index'])->name('tagihan');

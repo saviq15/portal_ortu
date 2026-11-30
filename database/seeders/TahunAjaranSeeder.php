@@ -14,11 +14,13 @@ class TahunAjaranSeeder extends Seeder
      */
     public function run(): void
     {
-        TahunAjaran::create([
-            'year' => '2026/2027',
-            'semester' => 'Ganjil',
-            'is_active' => true,
-        ]);
+        TahunAjaran::firstOrCreate(
+            [
+                'year' => '2026/2027',
+                'semester' => 'Ganjil',
+            ],
+            ['is_active' => true]
+        );
 
     }
 }

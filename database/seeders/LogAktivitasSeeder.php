@@ -16,12 +16,16 @@ class LogAktivitasSeeder extends Seeder
     {
         $admin = User::where('role', 'admin')->first();
 
-        LogAktivitas::create([
-            'user_id' => $admin ? $admin->id : null,
-            'aktivitas' => 'Melakukan seeding data awal sistem',
-            'modul' => 'Sistem',
-            'ip_address' => '127.0.0.1',
-            'detail' => 'Membuat arsitektur modular untuk inisialisasi data induk kelas, siswa, dan manajemen hak akses pengguna (multi-role user)..',
-        ]);
+        LogAktivitas::firstOrCreate(
+            [
+                'aktivitas' => 'Melakukan seeding data awal sistem',
+                'modul' => 'Sistem',
+            ],
+            [
+                'user_id' => $admin ? $admin->id : null,
+                'ip_address' => '127.0.0.1',
+                'detail' => 'Membuat arsitektur modular untuk inisialisasi data induk kelas, siswa, dan manajemen hak akses pengguna (multi-role user)..',
+            ]
+        );
     }
 }

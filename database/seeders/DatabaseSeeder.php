@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             TahunAjaranSeeder::class,
             StafSeeder::class,
             UnitSeeder::class,
+            PortalDemoDataSeeder::class,
         ]);
     }
 }

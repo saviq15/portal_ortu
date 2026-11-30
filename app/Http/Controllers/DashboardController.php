@@ -24,7 +24,9 @@ class DashboardController extends Controller
             : '-';
 
         // 3. Statistik Utama (Riil dari Database)
-        $totalUnit  = Unit::count();
+        $totalUnit = Unit::query()
+            ->whereIn('kode_unit', ['MI_INTERNASIONAL', 'SMK_NUSANTARA'])
+            ->count();
         $totalStaf = Staf::count();
         $usersTidakTerhubung = User::query()
             ->whereIn('role', ['guru', 'wali_kelas'])

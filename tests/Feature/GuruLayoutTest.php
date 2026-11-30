@@ -34,6 +34,7 @@ class GuruLayoutTest extends TestCase
                 ->assertSee('SIAKAD Panel')
                 ->assertSee('Siti Aminah')
                 ->assertSee('SA')
+                ->assertSee('profile.jpeg')
                 ->assertSee('Wali Kelas')
                 ->assertSee('Logo SIAKAD')
                 ->assertSee('guru-menu-item is-active', false);

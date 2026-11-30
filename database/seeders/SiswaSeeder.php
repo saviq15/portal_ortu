@@ -13,8 +13,9 @@ class SiswaSeeder extends Seeder
      */
     public function run(): void
     {
-        Siswa::create([
-            'nis' => '2025001',
+        Siswa::firstOrCreate(
+            ['nis' => '2025001'],
+            [
             'nama_lengkap' => 'Ahmad Fauzi',
             'jenis_kelamin' => 'L',
             'kelas' => 'X RPL 1',
@@ -22,10 +23,12 @@ class SiswaSeeder extends Seeder
             'nama_wali' => 'Bapak Fauzi',
             'no_hp_wali' => '081234567890',
             'status_aktif' => 'aktif',
-        ]);
+            ]
+        );
 
-        Siswa::create([
-            'nis' => '2025002',
+        Siswa::firstOrCreate(
+            ['nis' => '2025002'],
+            [
             'nama_lengkap' => 'Siti Aminah',
             'jenis_kelamin' => 'P',
             'kelas' => 'XI TKJ 1',
@@ -33,6 +36,7 @@ class SiswaSeeder extends Seeder
             'nama_wali' => 'Ibu Aminah',
             'no_hp_wali' => '089876543210',
             'status_aktif' => 'aktif',
-        ]);
+            ]
+        );
     }
 }

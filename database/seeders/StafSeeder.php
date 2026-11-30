@@ -41,7 +41,13 @@ class StafSeeder extends Seeder
         ];
 
         foreach ($dataStaf as $staf) {
-            Staf::create($staf);
+            Staf::firstOrCreate(
+                [
+                    'nama_staf' => $staf['nama_staf'],
+                    'jabatan' => $staf['jabatan'],
+                ],
+                ['nip' => $staf['nip']]
+            );
         }
     }
 }

@@ -18,7 +18,7 @@
             {{-- Judul halaman --}}
             <div>
                 <h1 class="text-2xl tracking-tight text-slate-900">Selamat Datang, Ibu {{ $tuName ?? '-' }}!</h1>
-                <p class="mt-2 text-sm text-slate-500">Ringkasan transaksi SPP SMK dan Tabungan MI hari ini.</p>
+                <p class="mt-2 text-sm text-slate-500">Ringkasan transaksi SPP SMK dan Tabungan MI yang terakhir tercatat.</p>
             </div>
 
             {{-- Kartu ringkasan --}}
@@ -27,7 +27,7 @@
                 {{-- Pemasukan hari ini --}}
                 <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
                     <div class="flex items-start justify-between">
-                        <p class="text-[11px] uppercase tracking-wider text-slate-500">Pemasukan Hari Ini</p>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500">Pemasukan Terakhir</p>
                         <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-brand">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </span>
@@ -73,7 +73,7 @@
             {{-- Transaksi terakhir --}}
             <section class="mt-8">
                 <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 class="text-lg text-slate-900">Transaksi Terakhir (Hari Ini)</h3>
+                    <h3 class="text-lg text-slate-900">Transaksi Terakhir</h3>
                     <p class="text-xs text-slate-500">Terakhir diperbarui: {{ $waktuPembaruanTransaksi ?? '-' }}</p>
                 </div>
 
@@ -129,7 +129,7 @@
                     {{-- route('transaksi.index') --}}
                     {{-- Footer tabel --}}
                     <div class="flex flex-col gap-2 border-t border-slate-200 px-6 py-4 text-xs sm:flex-row sm:items-center sm:justify-between">
-                        <p class="text-slate-500">Menampilkan {{ $jumlahTransaksiTerbaru ?? 0 }} transaksi terbaru hari ini</p>
+                        <p class="text-slate-500">Menampilkan {{ $jumlahTransaksiTerbaru ?? 0 }} transaksi terbaru</p>
                         <a href="#" class="inline-flex items-center gap-1.5 text-brand transition hover:text-brand-dark">
                             Lihat Semua Transaksi
                             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
